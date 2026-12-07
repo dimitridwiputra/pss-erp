@@ -24,7 +24,7 @@
     "@tanstack/react-query": "5.90.2",
     "decimal.js": "10.4.3",
     "lucide-react": "0.468.0",
-    "next": "16.3.6",
+    "next": "16.4.5",
     "next-auth": "5.0.0-beta.32",
     "qrcode": "1.5.4",
     "react": "19.3.0",
