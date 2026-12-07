@@ -14,7 +14,7 @@
     "@pss/audit": "workspace:*",
     "@pss/contracts": "workspace:*",
     "pg": "8.23.0",
-    "zod": "4.6.5"
+    "zod": "4.6.6"
   },
   "devDependencies": {
     "@types/pg": "8.23.1"

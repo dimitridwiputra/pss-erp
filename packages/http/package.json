@@ -13,6 +13,6 @@
     "@pss/contracts": "workspace:*",
     "@pss/observability": "workspace:*",
     "@nestjs/common": "12.1.0",
-    "zod": "4.6.5"
+    "zod": "4.6.6"
   }
 }
