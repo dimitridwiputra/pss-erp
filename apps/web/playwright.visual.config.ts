@@ -13,7 +13,8 @@ export default defineConfig({
   },
   workers: 1,
   webServer: {
-    command: 'pnpm storybook --ci',
+    // Storybook 11 listens on localhost only; the Docker browser server reaches it via host.docker.internal.
+    command: process.env.PW_TEST_CONNECT_WS_ENDPOINT ? 'pnpm storybook --ci --host 0.0.0.0' : 'pnpm storybook --ci',
     url: 'http://127.0.0.1:6006/index.json',
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
