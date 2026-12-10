@@ -10,6 +10,6 @@
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
-    "dexie": "4.0.11"
+    "dexie": "4.4.7"
   }
 }

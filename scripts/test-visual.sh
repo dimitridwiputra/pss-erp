@@ -6,7 +6,7 @@ if [[ "$(uname -s)" != 'Darwin' ]]; then
   docker_args+=(--add-host=host.docker.internal:host-gateway)
 fi
 
-container_id="$(docker run "${docker_args[@]}" mcr.microsoft.com/playwright:v1.63.0-noble npx -y playwright@1.63.0 run-server --port 3000 --host 0.0.0.0)"
+container_id="$(docker run "${docker_args[@]}" mcr.microsoft.com/playwright:v1.65.2-noble npx -y playwright@1.65.2 run-server --port 3000 --host 0.0.0.0)"
 cleanup() { docker stop "$container_id" >/dev/null 2>&1 || true; }
 trap cleanup EXIT
 address="$(docker port "$container_id" 3000/tcp)"
