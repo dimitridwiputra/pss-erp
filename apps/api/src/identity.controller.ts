@@ -11,8 +11,6 @@ import { hashRequestBody, readIdempotencyKey, ZodValidationPipe } from '@pss/htt
 import { Pool } from 'pg';
 import { z } from 'zod';
 
-const RevokeSessionsSchema = z.strictObject({ reason: z.string().trim().min(1).max(200) });
-
 /**
  * RBAC-003 / IDN-003 response shapes.
  *
@@ -310,7 +308,7 @@ export class IdentityAdminController {
   revokeSessions(
     @Req() request: { headers: { authorization?: string; 'x-request-id'?: string; 'idempotency-key'?: string } },
     @Param('id') targetUserId: string,
-    @Body(new ZodValidationPipe(RevokeSessionsSchema)) body: { reason: string },
+    @Body(new ZodValidationPipe(z.strictObject({ reason: z.string().trim().min(1).max(200) }))) body: { reason: string },
   ): Promise<{ status: 'REVOKED' }> {
     if (!z.uuid().safeParse(targetUserId).success) throw new DomainError('VALIDATION_FAILED');
     const idempotencyKey = readIdempotencyKey(request as never);
